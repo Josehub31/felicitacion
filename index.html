@@ -12,9 +12,11 @@ html,body{margin:0}
 body{background:#f4f6f5;color:#1f5e4c;font:20px/1.6 'Dancing Script',cursive}
 #intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#2f7a63,#174236);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10;transition:opacity .9s,visibility .9s;cursor:pointer;padding:20px}
 #intro.off{opacity:0;visibility:hidden}
-#intro .n{font-size:min(46vw,260px);font-weight:700;line-height:1;text-shadow:0 6px 30px #0006;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
-#intro .s{font-size:32px;margin-top:8px;opacity:0;animation:fade 1s 1.2s forwards}
-#intro .t{font:16px system-ui,sans-serif;opacity:0;margin-top:34px;animation:fade 1s 2.6s forwards,pulse 2s 3.6s infinite}
+#intro .n{font-size:min(40vw,220px);font-weight:700;line-height:1;text-shadow:0 6px 30px #0006;animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+#intro .s{font-size:32px;margin-top:4px;opacity:0;animation:fade 1s 1.2s forwards}
+#stk{width:200px;max-width:55vw;margin-top:18px;border:7px solid #fff;border-radius:24px;box-shadow:0 10px 30px #0006;opacity:0;animation:wig 1.2s 1.8s both}
+@keyframes wig{0%{opacity:0;transform:scale(.3) rotate(-30deg)}60%{opacity:1;transform:scale(1.15) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
+#intro .t{font:16px system-ui,sans-serif;opacity:0;margin-top:26px;animation:fade 1s 3s forwards,pulse 2s 4s infinite}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fade{to{opacity:.95}}
 @keyframes pulse{50%{opacity:.4}}
@@ -39,6 +41,7 @@ h2{font-size:38px;margin:56px 0 16px;color:#1f6b56}
 <div id="intro">
   <div class="n">30</div>
   <div class="s">Mariló…</div>
+  <img id="stk" alt="">
   <div class="t">toca para abrir 💚</div>
 </div>
 <canvas id="cv"></canvas>
@@ -48,6 +51,7 @@ h2{font-size:38px;margin:56px 0 16px;color:#1f6b56}
 (function(){
 var C=window.REGALO,now=new Date(),exp=new Date(C.caduca+"T00:00:00");
 if(now>=exp){document.getElementById('intro').style.display='none';document.getElementById('cv').style.display='none';document.getElementById('cad').style.display='flex';return;}
+var stk=document.getElementById('stk');if(C.sticker)stk.src=C.sticker;else stk.style.display='none';
 var main=document.getElementById('main');
 function img(src,cls){return '<img class="ph '+(cls||'')+'" src="'+src+'" alt="" loading="lazy">';}
 main.innerHTML=
@@ -63,7 +67,8 @@ function burst(n,ox,oy){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=4+M
 function tick(){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(p){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
  P=P.filter(function(p){return p.y<cv.height+30;});requestAnimationFrame(tick);}
 tick();
-setTimeout(function(){burst(140,innerWidth/2,innerHeight*.45);},700);
+setTimeout(function(){burst(140,innerWidth/2,innerHeight*.4);},700);
+setTimeout(function(){burst(120,innerWidth/2,innerHeight*.6);},2000);
 var k=0,iv=setInterval(function(){burst(60,Math.random()*innerWidth,innerHeight*.3);if(++k>10)clearInterval(iv);},650);
 var opened=false;
 function open(){if(opened)return;opened=true;document.getElementById('intro').classList.add('off');main.style.display='block';
