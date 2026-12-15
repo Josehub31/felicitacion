@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Mariló</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e8efe9;color:#2f3b35;font:18px/1.6 Georgia,serif;padding:24px}
+.card{max-width:460px;background:#fff;border-radius:24px;padding:36px 28px;text-align:center;box-shadow:0 10px 40px #2f3b3522}
+h1{font-size:30px;margin:0 0 4px;color:#4c7a5e}
+.n{font-size:64px;margin:0;color:#8aa896}
+p{margin:14px 0}
+button{margin-top:18px;border:0;background:#4c7a5e;color:#fff;font:inherit;padding:12px 26px;border-radius:999px;cursor:pointer}
+#s{display:none}
+.h{position:fixed;bottom:-30px;animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Feliz cumpleaños, Mariló</h1>
+<div class="n">30</div>
+<p>Cumples 30 y yo tengo la suerte de celebrarlos contigo.</p>
+<button id="b">Toca aquí 💚</button>
+<div id="s">
+<p>El destino nos tenía algo preparado y no paró hasta juntarnos, así que en esta vida y en la siguiente, tú.</p>
+<p>Gracias por estos 5 meses y por todo lo que hemos vivido. Que cumplas muchos más, y que sea conmigo.</p>
+</div>
+</div>
+<script>
+document.getElementById('b').onclick=function(){
+ this.style.display='none';document.getElementById('s').style.display='block';
+ for(let i=0;i<40;i++){const e=document.createElement('div');e.className='h';e.textContent=['💚','🎉','✨'][i%3];
+ e.style.left=Math.random()*100+'vw';e.style.fontSize=(18+Math.random()*22)+'px';e.style.animationDelay=Math.random()*2+'s';
+ document.body.appendChild(e);setTimeout(()=>e.remove(),7000);}
+};
+</script>
+</body>
+</html>
