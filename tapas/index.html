@@ -61,6 +61,8 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 #menu button{border:0;border-radius:26px;background:none;min-height:48px;font-weight:800;color:var(--verde)}
 #menu .act{background:var(--rojo);color:#fff}
 #pres>p{text-align:center;font-weight:600}
+#num{background:var(--crema);border:2px solid var(--oro);border-radius:24px;padding:16px;text-align:center;margin-bottom:18px}
+#num h2{color:var(--rojo);font-size:25px;line-height:1.2;margin-bottom:6px}#num .b{margin-top:12px;width:100%}
 .cajas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .cajas button{border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--oliva);color:#fff;display:flex;flex-direction:column;box-shadow:0 5px 16px #33261f30}
 .cajas button:last-child:nth-child(odd){grid-column:1/-1}
@@ -81,7 +83,7 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 #dfic input,#dfic textarea{width:100%;font:500 16px/1.4 Montserrat,sans-serif;padding:10px 12px;border:1px solid #b9c29b;border-radius:12px;background:#fff;color:inherit}
 </style>
 <div id="menu"><button id="mpres">Presentación</button><button id="mvot">Votación</button></div>
-<section id="pres" hidden><p>Toca una tapa para conocerla.</p><div class="cajas" id="cajas"></div></section>
+<section id="pres" hidden><div id="num"><h2 id="nt"></h2><p id="nx"></p><button class="b" id="nb"></button></div><p>Toca una tapa para conocerla.</p><div class="cajas" id="cajas"></div></section>
 <div id="zona" hidden>
 <section id="votar" hidden>
 <nav id="tabs" aria-label="Tapas"></nav>
@@ -114,9 +116,9 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 <section id="org" hidden><h2>Panel del organizador</h2><p>Solo lo ves tú.</p>
 <div class="fila"><button class="b" id="cerrar"></button></div>
 <h3>Así va la votación</h3><div id="olista"></div>
-<h3>Fichas de las tapas</h3><p>Puedes cambiar o vaciar cualquiera desde Presentación.</p>
+<h3>Fichas de las tapas</h3><p><b id="cog"></b> Puedes cambiar o vaciar cualquiera desde Presentación.</p>
 <label for="cuantas">Cuántas tapas hay (de 2 a 10)</label><input id="cuantas" type="number" min="2" max="10" inputmode="numeric">
-<div class="fila"><button class="b" id="gnom">Guardar cambios</button><button class="b sec" id="vaciar">Borrar todos los votos</button></div>
+<div class="fila"><button class="b" id="gnom">Guardar cambios</button><button class="b sec" id="vaciar">Borrar todos los votos</button><button class="b sec" id="liberar">Vaciar todas las tapas</button></div>
 <p id="onota" role="status"></p></section>
 </main>
 
@@ -130,7 +132,7 @@ dialog .fila .b{flex:1 1 120px}
 <footer>Gracias por participar. ¡Feliz Navidad!<img src="https://drive.google.com/thumbnail?id=13_OveOrf9xUu1zuMi5-1Tnn0nUcZfaFY&sz=w1200" width="1139" height="527" alt="Luces, bola de nieve y regalos"></footer>
 <input type="file" id="file" accept="image/*" hidden>
 <dialog id="dtarj"><button id="giro" aria-label="Dar la vuelta a la tarjeta"><div><div class="cara"><div class="foto" id="tfoto"></div><b id="tnom"></b><small>Toca para ver qué lleva</small></div><div class="cara det"><b>¿Qué lleva esta maravilla?</b><p id="tdesc"></p><small>Toca para ver la foto</small></div></div></button>
-<div class="fila"><button class="b sec" id="tvol">Volver</button><button class="b" id="tvot">Votarla</button><button class="b sec" id="ted">Editar</button><button class="b sec" id="tvac">Vaciar ficha</button></div></dialog>
+<div class="fila"><button class="b sec" id="tvol">Volver</button><button class="b sec" id="ted">Editar</button><button class="b sec" id="tvac">Vaciar ficha</button></div></dialog>
 <dialog id="dfic"><h2 id="dtit"></h2><img id="prev" alt="Foto elegida" hidden><div class="fila"><button class="b sec" id="fcam"></button></div>
 <label for="fnom">Nombre de la tapa</label><input id="fnom" maxlength="40"><label for="fdes">¿Qué lleva esta maravilla?</label><textarea id="fdes" rows="4" maxlength="500"></textarea>
 <p id="dmsg" role="status"></p><div class="fila"><button class="b sec" id="fno">Cancelar</button><button class="b" id="fsi">Guardar</button></div></dialog>
@@ -148,9 +150,10 @@ const azar=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('tapas.'+k))||d}catch(e){return d}};
 const pon=(k,v)=>{try{localStorage.setItem('tapas.'+k,JSON.stringify(v))}catch(e){}};
 let CLAVE=new URLSearchParams(location.search).get('admin');
+let tk=lee('tk','');if(!tk){tk=azar();pon('tk',tk)}
 let yo=lee('yo','');if(!yo){yo=azar();pon('yo',yo)}
 let votos=lee('votos',{}),borr={},E=null,act=1,vista='pres',img=null,mias={},ocupado=0;
-const pide=async q=>{if(CLAVE)q.clave=CLAVE;if(window.DEMO)return window.DEMO(q);
+const pide=async q=>{q.k=tk;if(CLAVE)q.clave=CLAVE;if(window.DEMO)return window.DEMO(q);
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)});return r.json()};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const nom=t=>E.fichas[t-1].nombre||'Tapa nº '+t;
@@ -200,13 +203,20 @@ const abre=v=>{vista=v;pinta();scrollTo({top:$('menu').offsetTop-10})};
 $('mpres').onclick=()=>abre('pres');$('mvot').onclick=()=>abre('vot');
 function pintaPres(){const c=$('cajas');c.textContent='';for(let t=1;t<=E.n;t++){const b=el('button');b.append(foto(t),el('span','',nom(t)));b.onclick=()=>tarjeta(t);c.append(b)}}
 let cual=1;
-const puede=t=>E.admin||!E.fichas[t-1].hecha||lee('fichas',{})[t];
+const puede=t=>E.admin||E.mia===t;
+function pintaNum(){const m=E.mia,f=m&&E.fichas[m-1],libres=E.fichas.some(x=>!x.hecha);$('num').hidden=E.cerrada;
+  $('nt').textContent=m?'Tu tapa es la nº '+m:libres?'¿Traes tapa?':'Ya están todos los números cogidos';
+  $('nx').textContent=m?'¡No se lo digas a nadie! '+(f.nombre?'Puedes cambiarla desde este móvil.':'Ponle foto, nombre y qué lleva.'):libres?'Te tocará un número al azar y solo lo sabrás tú. Un único móvil por tapa.':'Si falta el tuyo, avisa al organizador.';
+  $('nb').hidden=!m&&!libres;$('nb').textContent=m?(f.nombre?'Editar mi tapa':'Rellenar mi tapa'):'Coger mi número'}
+$('nb').onclick=async()=>{if(E.mia){cual=E.mia;$('ted').onclick();return}
+  if(!await seguro('Coge número solo si traes tapa y nadie más de tu grupo lo ha cogido ya.','Coger número'))return;
+  $('nb').disabled=true;$('nb').textContent='Repartiendo…';let j={};try{j=await pide({que:'numero'})}catch(e){}$('nb').disabled=false;
+  if(j.ok)pon_(j);else{aviso(j.motivo==='llenas'?'Ya no quedan números libres.':'No se ha podido coger número. Inténtalo otra vez.');pintaNum()}};
 function tarjeta(t){cual=t;const f=E.fichas[t-1];$('giro').className='';const n=foto(t);n.id='tfoto';$('tfoto').replaceWith(n);
-  $('tnom').textContent=nom(t);$('tdesc').textContent=f.desc||(f.hecha?'Es un secreto: no han contado qué lleva.':'Todavía no han rellenado esta tapa. Si es la vuestra, pulsa «Rellenar».');
-  $('ted').hidden=!puede(t);$('ted').textContent=f.hecha?'Editar':'Rellenar';$('tvac').hidden=!(E.admin&&f.hecha);$('tvot').hidden=E.cerrada;if(!$('dtarj').open)$('dtarj').showModal()}
+  $('tnom').textContent=nom(t);$('tdesc').textContent=f.desc||(f.hecha?'Es un secreto: no han contado qué lleva.':'Todavía no han rellenado esta tapa.');
+  $('ted').hidden=!puede(t);$('ted').textContent=f.nombre?'Editar':'Rellenar';$('tvac').hidden=!(E.admin&&f.hecha);if(!$('dtarj').open)$('dtarj').showModal()}
 $('giro').onclick=()=>$('giro').classList.toggle('vuelta');
 $('tvol').onclick=()=>$('dtarj').close();
-$('tvot').onclick=()=>{$('dtarj').close();act=cual;$('nota').textContent='';abre('vot')};
 $('tvac').onclick=async()=>{if(!await seguro('¿Vaciar la ficha de '+nom(cual)+'? Se borran su nombre, su foto y su descripción.','Vaciar'))return;let j={};
   try{j=await pide({que:'ficha',tapa:cual,quitar:true})}catch(e){}$('dtarj').close();if(j.ok)pon_(j);else aviso('No se ha podido vaciar.')};
 $('ted').onclick=()=>{const f=E.fichas[cual-1],u=url(cual);img=null;$('dtarj').close();$('dtit').textContent='Tapa nº '+cual;$('fnom').value=f.nombre;$('fdes').value=f.desc;$('dmsg').textContent='';
@@ -217,13 +227,13 @@ $('file').onchange=function(){const f=this.files[0];this.value='';if(!f)return;c
     img=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);$('prev').src=img;$('prev').hidden=false;$('fcam').textContent='Cambiar foto';$('dmsg').textContent=''};
   im.onerror=()=>{$('dmsg').textContent='No se ha podido abrir esa foto. Prueba con otra.'};im.src=u};
 $('fno').onclick=()=>$('dfic').close();
-$('fsi').onclick=async function(){const t=cual,m=lee('fichas',{}),k=m[t]||azar(),q={que:'ficha',tapa:t,nombre:$('fnom').value.trim(),desc:$('fdes').value.trim(),k};
+$('fsi').onclick=async function(){const t=cual,q={que:'ficha',tapa:t,nombre:$('fnom').value.trim(),desc:$('fdes').value.trim()};
   if(!q.nombre){$('dmsg').textContent='Ponle un nombre a la tapa.';return}if(img)q.img=img.split(',')[1];this.disabled=true;$('dmsg').textContent='Guardando…';let j={};
   try{j=await pide(q)}catch(e){}this.disabled=false;
-  if(!j.ok){$('dmsg').textContent=j.motivo==='ocupada'?'Esta tapa ya la ha rellenado otro móvil.':'No se ha podido guardar. Inténtalo otra vez.';return}
-  if(!E.fichas[t-1].hecha||m[t]){m[t]=k;pon('fichas',m)}if(img)mias[j.fichas[t-1].foto]=img;$('dfic').close();pon_(j);tarjeta(t)};
+  if(!j.ok){$('dmsg').textContent=j.motivo==='ocupada'?'Esta tapa ya no es de este móvil.':'No se ha podido guardar. Inténtalo otra vez.';return}
+  if(img)mias[j.fichas[t-1].foto]=img;$('dfic').close();pon_(j);tarjeta(t)};
 
-function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('cerrar').textContent=E.cerrada?'Reabrir la votación':'Cerrar y mostrar ganadora a todos';lista($('olista'));
+function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('cerrar').textContent=E.cerrada?'Reabrir la votación':'Cerrar y mostrar ganadora a todos';lista($('olista'));$('cog').textContent='Números cogidos: '+E.fichas.filter(f=>f.hecha).length+' de '+E.n+'.';
   if(document.activeElement!==$('cuantas'))$('cuantas').value=E.n}
 async function ajusta(q,ok){$('onota').textContent='Guardando…';let j={};try{j=await pide(Object.assign({que:'ajustes'},q))}catch(e){}
   if(j.ok){pon_(j);$('onota').textContent=ok}else $('onota').textContent='No se ha podido guardar.'}
@@ -231,11 +241,12 @@ $('cerrar').onclick=async()=>{if(E.cerrada)return ajusta({cerrada:false},'Votaci
   if(await seguro('Se cierra la votación y todos verán la clasificación. ¿Seguro?','Cerrar votación'))ajusta({cerrada:true},'Votación cerrada.')};
 $('gnom').onclick=()=>{const n=Math.round(+$('cuantas').value);if(!(n>=2&&n<=10)){$('onota').textContent='Pon un número de 2 a 10.';return}
   ajusta({n},'Cambios guardados.')};
+$('liberar').onclick=async()=>{if(await seguro('Se borran las fotos, los nombres y los números de todas las tapas. No se puede deshacer.','Vaciar todas'))ajusta({liberar:true},'Tapas vaciadas.')};
 $('vaciar').onclick=async()=>{if(await seguro('Se borran todos los votos y se empieza de cero. No se puede deshacer.','Borrar votos'))ajusta({vaciar:true},'Votos borrados.')};
 
 function pinta(){if(act>E.n)act=1;$('votar').hidden=E.cerrada;$('resultados').hidden=!E.cerrada;$('pres').hidden=vista!=='pres';$('zona').hidden=vista==='pres';
   $('mpres').className=vista==='pres'?'act':'';$('mvot').className=vista==='pres'?'':'act';$('mvot').textContent=E.cerrada?'Resultados':'Votación';
-  if(E.cerrada)pintaRes();else pintaVoto();pintaPres();pintaOrg()}
+  if(E.cerrada)pintaRes();else pintaVoto();pintaPres();pintaNum();pintaOrg()}
 function pon_(j){if(lee('ronda',j.ronda)!==j.ronda){votos={};borr={};pon('votos',votos)}pon('ronda',j.ronda);
   const antes=E&&JSON.stringify(E);E=j;if(antes!==JSON.stringify(j))pinta()}
 async function carga(){try{const j=await pide({que:'estado'});if(!j.ok)throw 0;if(!ocupado&&!$('dfic').open)pon_(j);aviso(CLAVE&&!j.admin?'La clave del organizador no es correcta.':window.DEMO?'Esto es una muestra: nada de lo que votes o subas se guarda.':'')}
