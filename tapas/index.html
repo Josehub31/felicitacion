@@ -152,20 +152,39 @@ var API = "https://script.google.com/macros/s/AKfycbykPj7rJLLu8N-aLcE4z55OiTmZbA
 // ============================
 </script>
 <script>
+// Muestras para enseñar la página sin tocar la votación real: ?muestra=votar y ?muestra=final
+{const M=new URLSearchParams(location.search).get('muestra');
+if(M==='votar'||M==='final'){
+const plato=(m,x)=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><rect width="800" height="800" fill="'+m+'"/><circle cx="400" cy="420" r="330" fill="#000" opacity=".2"/><circle cx="400" cy="400" r="330" fill="#fffdf6"/><circle cx="400" cy="400" r="255" fill="#f1ead8"/>'+x+'</svg>');
+const croq=(x,y,g)=>'<g transform="translate('+x+' '+y+') rotate('+g+')"><rect x="-105" y="-52" width="210" height="104" rx="52" fill="#b9702c"/><rect x="-92" y="-46" width="184" height="70" rx="35" fill="#d58f43"/><g fill="#eab66d"><circle cx="-50" cy="-20" r="8"/><circle cx="0" cy="-28" r="6"/><circle cx="45" cy="-12" r="8"/></g></g>';
+const dat=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M0-150V130" stroke="#d8b878" stroke-width="10"/><ellipse rx="92" ry="62" fill="#5b2a17"/><path d="M-60-56q60 26 34 112h52q26-90-30-116z" fill="#d9583f"/><path d="M-32-52q50 34 30 108" stroke="#f7c9b2" stroke-width="13" fill="none"/></g>';
+const T=[['Tosta de salmón y eneldo','Pan de cristal tostado, queso crema, salmón ahumado, eneldo fresco y ralladura de limón.',plato('#2c5a3a','<rect x="180" y="280" width="440" height="250" rx="60" fill="#b9773a"/><rect x="195" y="285" width="410" height="215" rx="50" fill="#e3b26e"/><rect x="215" y="300" width="370" height="175" rx="50" fill="#fffaf0"/><path d="M235 420q70-130 165-50t170-40q10 110-90 115t-245-25z" fill="#f08457"/><path d="M270 415q60-80 130-24t140-30" stroke="#fbc9ae" stroke-width="10" fill="none"/><path d="M350 330q50 30 90 10M400 340l-14-28M425 345l4-32" stroke="#4f8a3c" stroke-width="8" fill="none"/>')],
+['Gilda navideña','Aceituna, guindilla, anchoa y tomate seco. Un pincho salado, ácido y con chispa.',plato('#647d34','<g transform="rotate(38 400 400)"><path d="M400 120V690" stroke="#d8b878" stroke-width="11"/><ellipse cx="400" cy="230" rx="62" ry="54" fill="#7f9a3c"/><circle cx="420" cy="225" r="14" fill="#c8323f"/><path d="M330 330q70-60 140 0t-20 70q-60 30-110-10z" fill="#8a4a35"/><rect x="335" y="420" width="130" height="64" rx="26" fill="#c8323f"/><ellipse cx="400" cy="545" rx="62" ry="54" fill="#7f9a3c"/><path d="M350 620q50-36 110 6" stroke="#5f8f3f" stroke-width="30" stroke-linecap="round" fill="none"/></g>')],
+['Croquetas de la abuela','Jamón ibérico, bechamel muy cremosa y pan rallado crujiente. Con un toque de nuez moscada.',plato('#a81532',croq(300,310,-14)+croq(500,390,12)+croq(320,500,-6))],
+['Mini hamburguesa','Pan brioche, ternera, queso fundido y cebolla caramelizada.',plato('#9c3f26','<path d="M230 380q0-150 170-150t170 150z" fill="#d98f3f"/><g fill="#f6dfae"><ellipse cx="340" cy="300" rx="12" ry="7"/><ellipse cx="400" cy="275" rx="12" ry="7"/><ellipse cx="460" cy="305" rx="12" ry="7"/></g><path d="M215 395q46 40 92 0t93 0 93 0 92 0v25H215z" fill="#6fa044"/><path d="M225 420h350l-60 45-40-20-60 40-60-35z" fill="#f5c73d"/><rect x="222" y="440" width="356" height="62" rx="30" fill="#5b2a17"/><path d="M232 512h336q0 70-60 70H292q-60 0-60-70z" fill="#d98f3f"/>')],
+['Dátiles con beicon','Dátil relleno de queso de cabra y almendra, envuelto en beicon y hecho al horno.',plato('#e3b54a',dat(270,370)+dat(530,370)+dat(400,500))]];
+const V=[[[4,5,4,4,4,4],[4,3,4,4,3,3],[5,4,3,5,4,4],[4,4,4,4,4,3],[4,4,4,3,5,3]],[[5,5,4,4,3,4],[3,4,4,3,3,2],[5,4,3,5,5,4],[5,4,4,4,4,4],[4,3,5,4,4,3]],[[5,5,5,4,4,5],[4,4,5,4,3,3],[4,4,4,5,4,3],[4,5,4,4,3,4],[5,4,4,4,4,4]],[[4,5,4,5,4,4],[4,4,4,3,4,3],[5,5,3,4,5,4],[4,4,5,3,4,4],[4,4,5,4,5,3]]],yo=[];
+const c={ok:true,n:5,ronda:1,abierta:true,cerrada:M==='final',mia:4,fichas:T.map(([nombre,desc,foto])=>({nombre,desc,foto,hecha:true}))};let fin=M==='final';
+const est=()=>{const o=JSON.parse(JSON.stringify(c));o.avance={votos:T.map((_,t)=>4+(yo[t]?1:0)),libres:0,votan:5,listos:fin?5:4};
+if(c.cerrada)o.resultados=T.map((_,t)=>{const x=V.map(v=>v[t]).concat(yo[t]?[yo[t]]:[]),m=[0,1,2,3,4,5].map(i=>x.reduce((a,p)=>a+p[i],0)/x.length);return{tapa:t+1,votos:x.length,m,total:m.reduce((a,s,i)=>a+s*[30,20,15,15,10,10][i],0)/50}});return o};
+window.DEMO=async q=>{if(q.que==='voto')yo[q.tapa-1]=q.p;if(q.que==='terminado')c.cerrada=fin=true;if(q.que==='ficha'){const f=c.fichas[q.tapa-1];f.nombre=q.nombre;f.desc=q.desc;if(q.img)f.foto='data:image/jpeg;base64,'+q.img}return est()};
+window.VER=M==='votar'?'vot':'gan'}}
+</script>
+<script>
 {
-const $=i=>document.getElementById(i),CATS=[['Sabor','Lo buena que está.'],['Presentación','Cómo entra por los ojos.'],['Originalidad','Si te ha sorprendido.'],['Textura','Crujiente, cremosa, jugosa... si está en su punto.'],['Espíritu navideño','Si sabe o recuerda a la Navidad.'],['¿Cuánto pagarías por ella?','Si te la pusieran en un bar.']];
+const MEM={},$=i=>document.getElementById(i),CATS=[['Sabor','Lo buena que está.'],['Presentación','Cómo entra por los ojos.'],['Originalidad','Si te ha sorprendido.'],['Textura','Crujiente, cremosa, jugosa... si está en su punto.'],['Espíritu navideño','Si sabe o recuerda a la Navidad.'],['¿Cuánto pagarías por ella?','Si te la pusieran en un bar.']];
 const azar=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
-const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('tapas.'+k))||d}catch(e){return d}};
-const pon=(k,v)=>{try{localStorage.setItem('tapas.'+k,JSON.stringify(v))}catch(e){}};
-let CLAVE=new URLSearchParams(location.search).get('admin');
+const lee=(k,d)=>{if(window.DEMO)return MEM[k]===undefined?d:MEM[k];try{return JSON.parse(localStorage.getItem('tapas.'+k))||d}catch(e){return d}};
+const pon=(k,v)=>{if(window.DEMO){MEM[k]=v;return}try{localStorage.setItem('tapas.'+k,JSON.stringify(v))}catch(e){}};
+let CLAVE=window.DEMO?null:new URLSearchParams(location.search).get('admin');
 let tk=lee('tk','');if(!tk){tk=azar();pon('tk',tk)}
 let yo=lee('yo','');if(!yo){yo=azar();pon('yo',yo)}
-let votos=lee('votos',{}),borr={},E=null,act=1,vista='pres',img=null,mias={},ocupado=0;
+let votos=lee('votos',{}),borr={},E=null,act=1,vista=window.VER||'pres',img=null,mias={},ocupado=0;
 const pide=async q=>{q.k=tk;if(CLAVE)q.clave=CLAVE;if(window.DEMO)return window.DEMO(q);
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)});return r.json()};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const nom=t=>E.fichas[t-1].nombre||'Tapa nº '+t;
-const url=t=>mias[E.fichas[t-1].foto]||(E.fichas[t-1].foto?'https://drive.google.com/thumbnail?id='+encodeURIComponent(E.fichas[t-1].foto)+'&sz=w1000':'');
+const url=t=>E.fichas[t-1].foto.startsWith('data:')?E.fichas[t-1].foto:mias[E.fichas[t-1].foto]||(E.fichas[t-1].foto?'https://drive.google.com/thumbnail?id='+encodeURIComponent(E.fichas[t-1].foto)+'&sz=w1000':'');
 const foto=t=>{const u=url(t),e=el(u?'img':'div','foto',u?null:t);if(u){e.src=u;e.alt='Foto de '+nom(t)}return e};
 const num=x=>x.toFixed(1).replace('.',',');
 const nVotos=n=>n===1?'1 voto':n+' votos';
