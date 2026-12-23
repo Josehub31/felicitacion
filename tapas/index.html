@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>¡A votar! Tapas de Navidad</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rojo:#a81532;--oliva:#647d34;--verde:#2c5a3a;--teja:#9c3f26;--oro:#e3b54a;--crema:#faf6ec;--tinta:#33261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Gluten,Montserrat,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.b{border:0;border-radius:30px;min-height:48px;padding:10px 22px;font-weight:800;background:var(--rojo);color:#fff}
+.b.sec{background:#ece6d6;color:var(--verde)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{text-align:center;max-width:620px;margin:0 auto}
+header img{display:block;width:100%;height:auto}
+header h1{font-size:60px;line-height:1.05;font-weight:700;color:var(--rojo);margin-top:-6px}
+header p{padding:0 16px;font-weight:600;color:var(--teja);font-size:15px}
+header p.k{color:var(--verde);font-weight:800;font-size:17px;margin:6px 0 4px}
+</style>
+<header><img src="https://drive.google.com/thumbnail?id=1rNa4Fgd6aciIfyDyDRwH8pRuHmxVNx5r&sz=w1200" width="1139" height="410" alt="Bola de Navidad y guirnalda de abeto">
+<h1>¡A votar!</h1>
+<p class="k">Del 1 al 10. El 10 = ¡para chuparse hasta el codo!</p>
+<p>El voto es anónimo. ¡Que gane vuestra favorita!</p></header>
+
+<style>
+#aviso{background:#ffe9b0;padding:10px 16px;text-align:center;font-size:15px}
+main{max-width:620px;margin:0 auto;padding:18px 16px 40px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+nav button{border:2px solid #d9d2bd;background:#fff;border-radius:16px;min-height:62px;padding:4px;line-height:1.15;font-weight:700;font-size:14px;color:var(--verde)}
+nav button b{display:block;font:600 22px Montserrat,sans-serif}
+nav button.hecha{background:#e9efd9;border-color:var(--oliva)}
+nav button.act{background:var(--oliva);border-color:var(--oliva);color:#fff}
+#prog{text-align:center;margin:10px 0 14px;font-weight:700;color:var(--verde)}
+.tapa{background:var(--crema);border:1px solid #ddd6c0;border-radius:24px;padding:14px;margin-bottom:22px}
+.mini{width:100%;max-height:200px;object-fit:cover;border-radius:16px;display:block;margin-top:12px}
+.tapa>h2{background:var(--oliva);color:#fff;border-radius:22px;text-align:center;font-size:22px;padding:7px 12px;overflow-wrap:anywhere}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:var(--teja);padding:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.nums button{min-height:46px;border:2px solid #cfc8b2;border-radius:14px;background:#fff;color:var(--rojo);font:600 18px Montserrat,sans-serif;padding:0}
+.nums button.on{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.pie{text-align:center;margin-top:18px}
+.pie .b{width:100%}
+#nota{min-height:1.5em;margin-top:8px;font-weight:700;color:var(--verde)}
+@media(max-width:520px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}header h1{font-size:50px}}
+</style>
+<div id="aviso" hidden></div>
+<main>
+<style>
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ece6d6;border-radius:30px;padding:5px;margin-bottom:18px}
+#menu button{border:0;border-radius:26px;background:none;min-height:48px;font-weight:800;color:var(--verde)}
+#menu .act{background:var(--rojo);color:#fff}
+#pres>p{text-align:center;font-weight:600}
+.cajas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cajas button{border:0;padding:0;border-radius:20px;overflow:hidden;background:var(--oliva);color:#fff;display:flex;flex-direction:column;box-shadow:0 5px 16px #33261f30}
+.cajas button:last-child:nth-child(odd){grid-column:1/-1}
+.foto{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#f4f7ea;color:var(--oliva);font:700 64px Gluten,sans-serif}
+.cajas button:last-child:nth-child(odd) .foto{aspect-ratio:2}
+.cajas span{display:block;width:100%;padding:9px 8px;font-weight:800;line-height:1.25;overflow-wrap:anywhere;margin:auto}
+#dtarj{background:none;padding:0;overflow:visible}
+#giro{display:block;width:100%;height:min(68vh,520px);border:0;padding:0;background:none;perspective:1400px}
+#giro>div{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
+#giro.vuelta>div{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:24px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--crema);display:flex;flex-direction:column}
+.cara .foto{flex:1;min-height:0;aspect-ratio:auto}
+.cara b{background:var(--oliva);color:#fff;font:700 26px/1.15 Gluten,sans-serif;padding:14px 12px;overflow-wrap:anywhere}
+.cara small{padding:10px;font-weight:700;font-size:14px;color:var(--teja)}
+.det{transform:rotateY(180deg)}
+.det p{flex:1;overflow:auto;padding:16px;font-size:17px;white-space:pre-line;overflow-wrap:anywhere}
+#dfic label{display:block;text-align:left;font-weight:700;margin-top:10px}
+#dfic input,#dfic textarea{width:100%;font:500 16px/1.4 Montserrat,sans-serif;padding:10px 12px;border:1px solid #b9c29b;border-radius:12px;background:#fff;color:inherit}
+</style>
+<div id="menu"><button id="mpres">Presentación</button><button id="mvot">Votación</button></div>
+<section id="pres" hidden><p>Toca una tapa para conocerla.</p><div class="cajas" id="cajas"></div></section>
+<div id="zona" hidden>
+<section id="votar" hidden>
+<nav id="tabs" aria-label="Tapas"></nav>
+<p id="prog"></p>
+<div class="tapa"><h2 id="titulo"></h2><img class="mini" id="mini" alt="" hidden><div id="cats"></div>
+<div class="pie"><button class="b" id="guardar">Guardar mi voto</button><p id="nota" role="status"></p></div></div>
+</section>
+
+<style>
+.gana{background:var(--verde);color:#fff;border-radius:24px;text-align:center;padding:22px 16px;margin-bottom:16px}
+.gana h2{font-size:38px;line-height:1.1;overflow-wrap:anywhere}.gana p{color:#ffe3a1;font-weight:700}
+.res{padding:12px 0;border-bottom:1px solid #ddd6c0}
+.res:last-child{border:0}
+.res h3{display:flex;justify-content:space-between;gap:12px;font-size:19px;color:var(--rojo)}
+.res h3 span+span{flex:none}.res h3 span:first-child{overflow-wrap:anywhere}
+.bar{height:14px;border-radius:7px;background:#e9e1cc;margin:5px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--oliva);border-radius:7px}
+.res:first-of-type .bar i{background:var(--oro)}
+.res p{font-size:14px}
+</style>
+<section id="resultados" hidden><div class="gana" id="gana"></div><div class="tapa"><h2>Clasificación</h2><div id="lista"></div></div></section>
+</div>
+
+<style>
+#org{margin-top:28px;background:#eef3e2;border:2px solid var(--oliva);border-radius:24px;padding:16px}
+#org h2{color:var(--verde);font-size:24px}#org .res h3{margin:0;color:var(--rojo)}#org h3{margin:16px 0 4px;font-size:18px;color:var(--verde)}
+#org label{display:block;margin-top:8px;font-weight:700;font-size:15px}
+#org input{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:1px solid #b9c29b;border-radius:12px;background:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fila .b{flex:1 1 200px}
+</style>
+<section id="org" hidden><h2>Panel del organizador</h2><p>Solo lo ves tú.</p>
+<div class="fila"><button class="b" id="cerrar"></button></div>
+<h3>Así va la votación</h3><div id="olista"></div>
+<h3>Fichas de las tapas</h3><p>Puedes cambiar o vaciar cualquiera desde Presentación.</p>
+<label for="cuantas">Cuántas tapas hay (de 2 a 10)</label><input id="cuantas" type="number" min="2" max="10" inputmode="numeric">
+<div class="fila"><button class="b" id="gnom">Guardar cambios</button><button class="b sec" id="vaciar">Borrar todos los votos</button></div>
+<p id="onota" role="status"></p></section>
+</main>
+
+<style>
+footer{text-align:center;max-width:620px;margin:0 auto;color:var(--verde);font-weight:800}footer img{display:block;width:100%;height:auto;margin-top:6px}
+dialog{border:0;border-radius:22px;padding:18px;width:min(92vw,420px);text-align:center;color:var(--tinta)}
+dialog::backdrop{background:#000a}
+#prev{width:100%;max-height:34vh;object-fit:contain;margin-top:8px}
+dialog .fila .b{flex:1 1 120px}
+</style>
+<footer>Gracias por participar. ¡Feliz Navidad!<img src="https://drive.google.com/thumbnail?id=13_OveOrf9xUu1zuMi5-1Tnn0nUcZfaFY&sz=w1200" width="1139" height="527" alt="Luces, bola de nieve y regalos"></footer>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="dtarj"><button id="giro" aria-label="Dar la vuelta a la tarjeta"><div><div class="cara"><div class="foto" id="tfoto"></div><b id="tnom"></b><small>Toca para ver qué lleva</small></div><div class="cara det"><b>¿Qué lleva esta maravilla?</b><p id="tdesc"></p><small>Toca para ver la foto</small></div></div></button>
+<div class="fila"><button class="b sec" id="tvol">Volver</button><button class="b" id="tvot">Votarla</button><button class="b sec" id="ted">Editar</button><button class="b sec" id="tvac">Vaciar ficha</button></div></dialog>
+<dialog id="dfic"><h2 id="dtit"></h2><img id="prev" alt="Foto elegida" hidden><div class="fila"><button class="b sec" id="fcam"></button></div>
+<label for="fnom">Nombre de la tapa</label><input id="fnom" maxlength="40"><label for="fdes">¿Qué lleva esta maravilla?</label><textarea id="fdes" rows="4" maxlength="500"></textarea>
+<p id="dmsg" role="status"></p><div class="fila"><button class="b sec" id="fno">Cancelar</button><button class="b" id="fsi">Guardar</button></div></dialog>
+<dialog id="dseg"><p id="stxt"></p><div class="fila"><button class="b sec" id="sno">Cancelar</button><button class="b" id="ssi">Sí</button></div></dialog>
+
+<script>
+// ===== CAMBIA SOLO ESTO =====
+var API = "https://script.google.com/macros/s/AKfycbykPj7rJLLu8N-aLcE4z55OiTmZbA4IBKCgDY1Cd50FxDl0vOGUZiLv67KXp0HG70nQ/exec";
+// ============================
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),CATS=['Presentación','Originalidad','Sabor'];
+const azar=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('tapas.'+k))||d}catch(e){return d}};
+const pon=(k,v)=>{try{localStorage.setItem('tapas.'+k,JSON.stringify(v))}catch(e){}};
+let CLAVE=new URLSearchParams(location.search).get('admin');
+let yo=lee('yo','');if(!yo){yo=azar();pon('yo',yo)}
+let votos=lee('votos',{}),borr={},E=null,act=1,vista='pres',img=null,mias={},ocupado=0;
+const pide=async q=>{if(CLAVE)q.clave=CLAVE;if(window.DEMO)return window.DEMO(q);
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)});return r.json()};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const nom=t=>E.fichas[t-1].nombre||'Tapa nº '+t;
+const url=t=>mias[E.fichas[t-1].foto]||(E.fichas[t-1].foto?'https://drive.google.com/thumbnail?id='+encodeURIComponent(E.fichas[t-1].foto)+'&sz=w1000':'');
+const foto=t=>{const u=url(t),e=el(u?'img':'div','foto',u?null:t);if(u){e.src=u;e.alt='Foto de '+nom(t)}return e};
+const num=x=>x.toFixed(1).replace('.',',');
+const nVotos=n=>n===1?'1 voto':n+' votos';
+const seguro=(t,si)=>new Promise(r=>{$('stxt').textContent=t;$('ssi').textContent=si;$('dseg').returnValue='';$('dseg').onclose=()=>r($('dseg').returnValue==='si');$('dseg').showModal()});
+$('sno').onclick=()=>$('dseg').close();$('ssi').onclick=()=>$('dseg').close('si');
+const aviso=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
+
+function pintaVoto(){
+  const tabs=$('tabs');tabs.textContent='';
+  for(let t=1;t<=E.n;t++){const b=el('button',(votos[t]?'hecha ':'')+(t===act?'act':''));b.append(el('b','',t),votos[t]?'Votada':'Tapa');
+    b.setAttribute('aria-pressed',t===act);b.onclick=()=>{act=t;$('nota').textContent='';pinta()};tabs.append(b)}
+  const h=Object.keys(votos).filter(t=>t<=E.n).length;
+  $('prog').textContent=h===E.n?'¡Has votado todas! Puedes cambiar tus notas hasta que se cierre.':'Llevas '+h+' de '+E.n+' votadas';
+  $('titulo').textContent=(E.fichas[act-1].nombre?act+'. ':'')+nom(act);const u=url(act);$('mini').hidden=!u;if(u&&$('mini').src!==u)$('mini').src=u;
+  const p=borr[act]||(borr[act]=(votos[act]||[0,0,0]).slice()),box=$('cats');box.textContent='';
+  CATS.forEach((c,i)=>{const f=el('fieldset');f.append(el('legend','',c));const g=el('div','nums');
+    for(let k=1;k<=10;k++){const b=el('button',p[i]===k?'on':'',k);b.type='button';b.setAttribute('aria-pressed',p[i]===k);b.setAttribute('aria-label',c+': '+k);
+      b.onclick=()=>{p[i]=k;[...g.children].forEach((x,j)=>{x.className=j===k-1?'on':'';x.setAttribute('aria-pressed',j===k-1)});boton()};g.append(b)}
+    f.append(g);box.append(f)});
+  boton();
+}
+function boton(){const p=borr[act],g=$('guardar'),v=votos[act],igual=v&&v.every((x,i)=>x===p[i]);
+  g.disabled=!p.every(Boolean)||!!igual||ocupado;g.textContent=igual?'Voto guardado ✓':v?'Cambiar mi voto':p.every(Boolean)?'Guardar mi voto':'Pon las 3 notas para votar'}
+$('guardar').onclick=async()=>{const t=act,p=borr[t].slice();ocupado=1;boton();$('nota').textContent='Guardando…';
+  let j={};try{j=await pide({que:'voto',v:yo,ronda:E.ronda,tapa:t,p})}catch(e){}
+  ocupado=0;
+  if(!j.ok){boton();$('nota').textContent=j.motivo==='cerrada'?'La votación ya está cerrada.':'No se ha podido guardar. Inténtalo otra vez.';if(j.motivo)carga();return}
+  votos[t]=p;pon('votos',votos);
+  let sig=0;for(let k=1;k<=E.n;k++){const x=(t-1+k)%E.n+1;if(!votos[x]){sig=x;break}}
+  const hecho=nom(t);if(sig&&act===t)act=sig;pinta();$('nota').textContent='Voto guardado: '+hecho+'.'+(sig?' Ahora, '+nom(sig)+'.':'');
+  if(sig)$('votar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+const orden=()=>E.resultados.slice().sort((a,b)=>b.total-a.total);
+const iguales=(a,b)=>Math.abs(a.total-b.total)<1e-9;
+function lista(box){box.textContent='';orden().forEach(r=>{const d=el('div','res'),h=el('h3');h.append(el('span','',nom(r.tapa)),el('span','',r.votos?num(r.total)+' / 30':'Sin votos'));
+  const b=el('div','bar'),i=el('i');i.style.width=r.total/30*100+'%';b.append(i);
+  d.append(h,b,el('p','',r.votos?CATS.map((c,k)=>c+' '+num(r.m[k])).join(', ')+' ('+nVotos(r.votos)+')':'Nadie la ha votado todavía'));box.append(d)})}
+function pintaRes(){const o=orden(),g=$('gana');g.textContent='';const w=o.filter(r=>r.votos&&iguales(r,o[0]));
+  g.append(el('p','',!w.length?'Votación cerrada':w.length>1?'¡Empate en lo más alto!':'¡Tenemos ganadora!'),el('h2','',w.length?w.map(r=>nom(r.tapa)).join(' y '):'Nadie ha votado'));
+  if(w.length)g.append(el('p','',num(w[0].total)+' puntos de 30'));lista($('lista'))}
+
+const abre=v=>{vista=v;pinta();scrollTo({top:$('menu').offsetTop-10})};
+$('mpres').onclick=()=>abre('pres');$('mvot').onclick=()=>abre('vot');
+function pintaPres(){const c=$('cajas');c.textContent='';for(let t=1;t<=E.n;t++){const b=el('button');b.append(foto(t),el('span','',nom(t)));b.onclick=()=>tarjeta(t);c.append(b)}}
+let cual=1;
+const puede=t=>E.admin||!E.fichas[t-1].hecha||lee('fichas',{})[t];
+function tarjeta(t){cual=t;const f=E.fichas[t-1];$('giro').className='';const n=foto(t);n.id='tfoto';$('tfoto').replaceWith(n);
+  $('tnom').textContent=nom(t);$('tdesc').textContent=f.desc||(f.hecha?'Es un secreto: no han contado qué lleva.':'Todavía no han rellenado esta tapa. Si es la vuestra, pulsa «Rellenar».');
+  $('ted').hidden=!puede(t);$('ted').textContent=f.hecha?'Editar':'Rellenar';$('tvac').hidden=!(E.admin&&f.hecha);$('tvot').hidden=E.cerrada;if(!$('dtarj').open)$('dtarj').showModal()}
+$('giro').onclick=()=>$('giro').classList.toggle('vuelta');
+$('tvol').onclick=()=>$('dtarj').close();
+$('tvot').onclick=()=>{$('dtarj').close();act=cual;$('nota').textContent='';abre('vot')};
+$('tvac').onclick=async()=>{if(!await seguro('¿Vaciar la ficha de '+nom(cual)+'? Se borran su nombre, su foto y su descripción.','Vaciar'))return;let j={};
+  try{j=await pide({que:'ficha',tapa:cual,quitar:true})}catch(e){}$('dtarj').close();if(j.ok)pon_(j);else aviso('No se ha podido vaciar.')};
+$('ted').onclick=()=>{const f=E.fichas[cual-1],u=url(cual);img=null;$('dtarj').close();$('dtit').textContent='Tapa nº '+cual;$('fnom').value=f.nombre;$('fdes').value=f.desc;$('dmsg').textContent='';
+  $('prev').hidden=!u;if(u)$('prev').src=u;$('fcam').textContent=u?'Cambiar foto':'Poner foto';$('dfic').showModal()};
+$('fcam').onclick=()=>$('file').click();
+$('file').onchange=function(){const f=this.files[0];this.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    img=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);$('prev').src=img;$('prev').hidden=false;$('fcam').textContent='Cambiar foto';$('dmsg').textContent=''};
+  im.onerror=()=>{$('dmsg').textContent='No se ha podido abrir esa foto. Prueba con otra.'};im.src=u};
+$('fno').onclick=()=>$('dfic').close();
+$('fsi').onclick=async function(){const t=cual,m=lee('fichas',{}),k=m[t]||azar(),q={que:'ficha',tapa:t,nombre:$('fnom').value.trim(),desc:$('fdes').value.trim(),k};
+  if(!q.nombre){$('dmsg').textContent='Ponle un nombre a la tapa.';return}if(img)q.img=img.split(',')[1];this.disabled=true;$('dmsg').textContent='Guardando…';let j={};
+  try{j=await pide(q)}catch(e){}this.disabled=false;
+  if(!j.ok){$('dmsg').textContent=j.motivo==='ocupada'?'Esta tapa ya la ha rellenado otro móvil.':'No se ha podido guardar. Inténtalo otra vez.';return}
+  if(!E.fichas[t-1].hecha||m[t]){m[t]=k;pon('fichas',m)}if(img)mias[j.fichas[t-1].foto]=img;$('dfic').close();pon_(j);tarjeta(t)};
+
+function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('cerrar').textContent=E.cerrada?'Reabrir la votación':'Cerrar y mostrar ganadora a todos';lista($('olista'));
+  if(document.activeElement!==$('cuantas'))$('cuantas').value=E.n}
+async function ajusta(q,ok){$('onota').textContent='Guardando…';let j={};try{j=await pide(Object.assign({que:'ajustes'},q))}catch(e){}
+  if(j.ok){pon_(j);$('onota').textContent=ok}else $('onota').textContent='No se ha podido guardar.'}
+$('cerrar').onclick=async()=>{if(E.cerrada)return ajusta({cerrada:false},'Votación abierta otra vez.');
+  if(await seguro('Se cierra la votación y todos verán la clasificación. ¿Seguro?','Cerrar votación'))ajusta({cerrada:true},'Votación cerrada.')};
+$('gnom').onclick=()=>{const n=Math.round(+$('cuantas').value);if(!(n>=2&&n<=10)){$('onota').textContent='Pon un número de 2 a 10.';return}
+  ajusta({n},'Cambios guardados.')};
+$('vaciar').onclick=async()=>{if(await seguro('Se borran todos los votos y se empieza de cero. No se puede deshacer.','Borrar votos'))ajusta({vaciar:true},'Votos borrados.')};
+
+function pinta(){if(act>E.n)act=1;$('votar').hidden=E.cerrada;$('resultados').hidden=!E.cerrada;$('pres').hidden=vista!=='pres';$('zona').hidden=vista==='pres';
+  $('mpres').className=vista==='pres'?'act':'';$('mvot').className=vista==='pres'?'':'act';$('mvot').textContent=E.cerrada?'Resultados':'Votación';
+  if(E.cerrada)pintaRes();else pintaVoto();pintaPres();pintaOrg()}
+function pon_(j){if(lee('ronda',j.ronda)!==j.ronda){votos={};borr={};pon('votos',votos)}pon('ronda',j.ronda);
+  const antes=E&&JSON.stringify(E);E=j;if(antes!==JSON.stringify(j))pinta()}
+async function carga(){try{const j=await pide({que:'estado'});if(!j.ok)throw 0;if(!ocupado&&!$('dfic').open)pon_(j);aviso(CLAVE&&!j.admin?'La clave del organizador no es correcta.':window.DEMO?'Esto es una muestra: nada de lo que votes o subas se guarda.':'')}
+  catch(e){aviso(E?'Sin conexión. Se volverá a intentar solo.':'No se ha podido cargar la votación. Se volverá a intentar solo.')}}
+window.verComo=c=>{CLAVE=c;carga()};
+carga();setInterval(()=>{if(!document.hidden)carga()},40000);
+}
+</script></body></html>
