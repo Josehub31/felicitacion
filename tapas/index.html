@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>The Bejerano Family · Tapas de Navidad</title>
+<title>The Bejerano Family’s Christmas Tapas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Gluten:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ header p.fam{font:700 26px/1.2 Gluten,sans-serif;color:var(--verde);margin-botto
 header p.k{color:var(--verde);font-weight:800;font-size:17px;margin:6px 0 4px}
 </style>
 <header><img src="https://drive.google.com/thumbnail?id=1rNa4Fgd6aciIfyDyDRwH8pRuHmxVNx5r&sz=w1200" width="1139" height="410" alt="Bola de Navidad y guirnalda de abeto">
-<p class="fam">The Bejerano Family</p>
+<p class="fam">The Bejerano Family’s<br>Christmas Tapas</p>
 <h1>¡A votar!</h1>
 <p class="k">De 1 a 5 estrellas. 5 = ¡para chuparse hasta el codo!</p>
 <p>El voto es anónimo. ¡Que gane vuestra favorita!</p></header>
@@ -38,10 +38,11 @@ header p.k{color:var(--verde);font-weight:800;font-size:17px;margin:6px 0 4px}
 #aviso{background:#ffe9b0;padding:10px 16px;text-align:center;font-size:15px}
 main{max-width:620px;margin:0 auto;padding:18px 16px 40px}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-nav button{border:2px solid #d9d2bd;background:#fff;border-radius:16px;min-height:62px;padding:4px;line-height:1.15;font-weight:700;font-size:14px;color:var(--verde)}
-nav button b{display:block;font:600 22px Montserrat,sans-serif}
-nav button.hecha{background:#e9efd9;border-color:var(--oliva)}
-nav button.act{background:var(--oliva);border-color:var(--oliva);color:#fff}
+nav button{position:relative;display:flex;flex-direction:column;align-items:stretch;border:3px solid #d9d2bd;background:#fff;border-radius:16px;padding:0;overflow:hidden;line-height:1.15;font-weight:800;font-size:13px;color:var(--verde)}
+nav .foto{display:grid;font-size:30px}nav span{display:block;padding:5px 1px}
+nav b{position:absolute;top:0;left:0;min-width:24px;padding:3px 6px;background:#fff;color:var(--verde);border-radius:0 0 10px 0;font-size:14px}
+nav button.hecha{border-color:var(--oliva);background:var(--oliva);color:#fff}
+nav button.act{border-color:var(--rojo);box-shadow:0 0 0 2px var(--rojo)}
 #prog{text-align:center;margin:10px 0 14px;font-weight:700;color:var(--verde)}
 .tapa{background:var(--crema);border:1px solid #ddd6c0;border-radius:24px;padding:14px;margin-bottom:22px}
 .mini{width:100%;max-height:200px;object-fit:cover;border-radius:16px;display:block;margin-top:12px}
@@ -51,6 +52,8 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 .que{text-align:center;font-size:15px;margin-bottom:6px}
 .nums{display:flex;justify-content:center;gap:4px}
 .nums button{width:54px;height:50px;border:0;background:none;color:#d3cab0;font-size:40px;line-height:1;padding:0}
+.nums.eur{gap:6px}.nums.eur button{flex:1 1 0;width:auto;height:50px;border:2px solid #cfc8b2;border-radius:14px;background:#fff;color:var(--verde);font:800 16px/1.1 Montserrat,sans-serif}
+.nums.eur button.on{background:var(--oliva);border-color:var(--oliva);color:#fff;-webkit-text-stroke:0}
 .nums button.on{color:var(--oro);-webkit-text-stroke:1px #b98a22}
 .pie{text-align:center;margin-top:18px}
 .pie .b{width:100%}
@@ -91,6 +94,7 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 <section id="votar" hidden>
 <nav id="tabs" aria-label="Tapas"></nav>
 <p id="prog"></p>
+<div id="fin" class="gana" hidden><h2 id="fint"></h2><p id="finx"></p><button class="b" id="finb">He terminado</button></div>
 <div class="tapa"><h2 id="titulo"></h2><img class="mini" id="mini" alt="" hidden><div id="cats"></div>
 <div class="pie"><button class="b" id="guardar">Guardar mi voto</button><p id="nota" role="status"></p></div></div>
 </section>
@@ -103,11 +107,11 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .puesto{background:var(--oliva);color:#fff;border-radius:20px;overflow:hidden;text-align:center;padding-bottom:12px}
 .puesto h3{font-size:20px;line-height:1.2;padding:8px 8px 2px;overflow-wrap:anywhere}.puesto p{font-weight:800}
-.res{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid #ddd6c0;font-weight:800}
-.res:last-child{border:0}.res span:first-child{overflow-wrap:anywhere}.res span+span{flex:none;color:var(--rojo)}
-#pesos{text-align:center;font-size:14px}
+.puesto small{display:block;font-size:14px;font-weight:700;color:#fff3c9;padding:2px 8px 0}
+.dos.uno{grid-template-columns:minmax(0,1fr)}
+#pesos{text-align:center;font-weight:800;color:var(--verde);font-size:17px}
 </style>
-<section id="resultados" hidden><div class="gana" id="gana"></div><div class="dos" id="dos"></div><div class="tapa" id="resto"><h2>Clasificación</h2><div id="lista"></div></div><p id="pesos">Nota sobre 10. El sabor cuenta un 35 %, la presentación y la originalidad un 20 % cada una, la textura un 15 % y el espíritu navideño un 10 %. En caso de empate, gana la de más sabor.</p></section>
+<section id="resultados" hidden><div class="gana" id="gana"></div><div class="dos" id="dos"></div><div class="dos" id="resto"></div><p id="pesos">¡Aquí ganamos todos! Una ha gustado un poquito más, pero las cinco han triunfado. Gracias por cocinarlas.</p></section>
 </div>
 
 <style>
@@ -118,8 +122,9 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fila .b{flex:1 1 200px}
 </style>
 <section id="org" hidden><h2>Panel del organizador</h2><p>Solo lo ves tú.</p>
+<div class="fila"><button class="b" id="abrir">Abrir la votación</button></div><p id="oab">Púlsalo después de la cena, cuando vayáis a votar.</p>
 <div class="fila"><button class="b" id="cerrar"></button></div>
-<p>No hace falta: se cierra sola cuando han votado todos. Úsalo solo si alguien no puede votar.</p><h3>Votos recibidos</h3><div id="olista"></div>
+<p id="oce">No hace falta: se cierra sola cuando todos los grupos pulsan «He terminado». Úsalo solo si alguien no puede votar.</p><h3>Votos recibidos</h3><div id="olista"></div>
 <h3>Fichas de las tapas</h3><p><b id="cog"></b> Puedes cambiar o vaciar cualquiera desde Presentación.</p>
 <label for="cuantas">Cuántas tapas hay (de 2 a 10)</label><input id="cuantas" type="number" min="2" max="10" inputmode="numeric">
 <div class="fila"><button class="b" id="gnom">Guardar cambios</button><button class="b sec" id="vaciar">Borrar solo los votos</button><button class="b sec" id="liberar">Empezar de cero</button></div>
@@ -149,7 +154,7 @@ var API = "https://script.google.com/macros/s/AKfycbykPj7rJLLu8N-aLcE4z55OiTmZbA
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),CATS=[['Sabor','Lo buena que está.'],['Presentación','Cómo entra por los ojos.'],['Originalidad','Si te ha sorprendido.'],['Textura','Crujiente, cremosa, jugosa... si está en su punto.'],['Espíritu navideño','Si sabe o recuerda a la Navidad.']];
+const $=i=>document.getElementById(i),CATS=[['Sabor','Lo buena que está.'],['Presentación','Cómo entra por los ojos.'],['Originalidad','Si te ha sorprendido.'],['Textura','Crujiente, cremosa, jugosa... si está en su punto.'],['Espíritu navideño','Si sabe o recuerda a la Navidad.'],['¿Cuánto pagarías por ella?','Si te la pusieran en un bar.']];
 const azar=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(b=>b.toString(16).padStart(2,'0')).join('')};
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('tapas.'+k))||d}catch(e){return d}};
 const pon=(k,v)=>{try{localStorage.setItem('tapas.'+k,JSON.stringify(v))}catch(e){}};
@@ -171,41 +176,47 @@ const aviso=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
 
 function pintaVoto(){
   const tabs=$('tabs');tabs.textContent='';
-  for(let t=1;t<=E.n;t++){const b=el('button',(votos[t]?'hecha ':'')+(t===act?'act':''));b.append(el('b','',t),votos[t]?'Votada':'Tapa');
+  for(let t=1;t<=E.n;t++){const b=el('button',(votos[t]?'hecha ':'')+(t===act?'act':''));const u=url(t);b.append(foto(t));if(u||votos[t])b.append(el('b','',votos[t]?'✓ '+t:t));b.append(el('span','',votos[t]?'Votada':'Tapa '+t));b.setAttribute('aria-label',nom(t)+(votos[t]?', votada':', sin votar'));
     b.setAttribute('aria-pressed',t===act);b.onclick=()=>{act=t;$('nota').textContent='';pinta()};tabs.append(b)}
   const h=Object.keys(votos).filter(t=>t<=E.n).length;
-  $('prog').textContent=h===E.n?'¡Has votado todas! Puedes cambiar tus notas hasta que se cierre.':'Llevas '+h+' de '+E.n+' votadas';
+  $('prog').textContent=h===E.n?'¡Has votado todas! Toca una si quieres cambiar sus estrellas.':'Llevas '+h+' de '+E.n+' votadas';
+  const ya=lee('fin',0)===E.ronda;$('fin').hidden=h!==E.n;$('fint').textContent=ya?'¡Gracias por votar!':'¿Lo tienes claro?';
+  $('finx').textContent=ya?'Han terminado '+E.avance.listos+' de '+E.avance.votan+' grupos. Mientras falte alguien, aún puedes cambiar tus estrellas.':'Repasa tus estrellas y pulsa «He terminado». Cuando lo hagan todos los grupos, saldrá la tapa ganadora.';$('finb').hidden=ya;
   $('titulo').textContent=(E.fichas[act-1].nombre?act+'. ':'')+nom(act);const u=url(act);$('mini').hidden=!u;if(u&&$('mini').src!==u)$('mini').src=u;
-  const p=borr[act]||(borr[act]=(votos[act]||[0,0,0,0,0]).slice()),box=$('cats');box.textContent='';
-  CATS.forEach(([c,d],i)=>{const f=el('fieldset');f.append(el('legend','',c),el('p','que',d));const g=el('div','nums');
-    const pon5=()=>[...g.children].forEach((x,j)=>{x.className=j<p[i]?'on':'';x.setAttribute('aria-pressed',j===p[i]-1)});
-    for(let k=1;k<=5;k++){const b=el('button','','★');b.type='button';b.setAttribute('aria-label',c+': '+k+' de 5');b.onclick=()=>{p[i]=k;pon5();boton()};g.append(b)}
+  const p=borr[act]||(borr[act]=(votos[act]||[0,0,0,0,0,0]).slice()),box=$('cats');box.textContent='';
+  CATS.forEach(([c,d],i)=>{const f=el('fieldset');f.append(el('legend','',c),el('p','que',d));const eur=i===5,g=el('div',eur?'nums eur':'nums');
+    const pon5=()=>[...g.children].forEach((x,j)=>{x.className=(eur?j===p[i]-1:j<p[i])?'on':'';x.setAttribute('aria-pressed',j===p[i]-1)});
+    for(let k=1;k<=5;k++){const b=el('button','',eur?(k<5?k+' €':'5 € o más'):'★');b.type='button';b.setAttribute('aria-label',eur?k+' euros'+(k===5?' o más':''):c+': '+k+' de 5');b.onclick=()=>{p[i]=k;pon5();boton()};g.append(b)}
     pon5();f.append(g);box.append(f)});
   boton();
 }
 function boton(){const p=borr[act],g=$('guardar'),v=votos[act],igual=v&&v.every((x,i)=>x===p[i]);
-  g.disabled=!p.every(Boolean)||!!igual||ocupado;g.textContent=igual?'Voto guardado ✓':v?'Cambiar mi voto':p.every(Boolean)?'Guardar mi voto':'Puntúa los 5 aspectos'}
+  g.disabled=!p.every(Boolean)||!!igual||ocupado;g.textContent=igual?'Voto guardado ✓':v?'Cambiar mi voto':p.every(Boolean)?'Guardar mi voto':'Completa todo para votar'}
+$('finb').onclick=async()=>{$('finb').disabled=true;$('finb').textContent='Enviando…';let j={};try{j=await pide({que:'terminado',v:yo})}catch(e){}
+  $('finb').disabled=false;$('finb').textContent='He terminado';if(j.ok){pon('fin',j.ronda);pon_(j);if(E.cerrada)scrollTo(0,0)}else aviso(j.motivo==='faltan'?'Te falta alguna tapa por votar.':'No se ha podido enviar. Inténtalo otra vez.')};
 $('guardar').onclick=async()=>{const t=act,p=borr[t].slice();ocupado=1;boton();$('nota').textContent='Guardando…';
   let j={};try{j=await pide({que:'voto',v:yo,ronda:E.ronda,tapa:t,p})}catch(e){}
   ocupado=0;
-  if(!j.ok){boton();$('nota').textContent=j.motivo==='cerrada'?'La votación ya está cerrada.':j.motivo==='sinnumero'?'Este móvil no tiene número de tapa.':'No se ha podido guardar. Inténtalo otra vez.';if(j.motivo)carga();return}
+  if(!j.ok){boton();$('nota').textContent=j.motivo==='cerrada'?'La votación ya está cerrada.':j.motivo==='sinabrir'?'La votación todavía no está abierta.':j.motivo==='sinnumero'?'Este móvil no tiene número de tapa.':'No se ha podido guardar. Inténtalo otra vez.';if(j.motivo)carga();return}
   votos[t]=p;pon('votos',votos);pon_(j);if(E.cerrada)return;
   let sig=0;for(let k=1;k<=E.n;k++){const x=(t-1+k)%E.n+1;if(!votos[x]){sig=x;break}}
   const hecho=nom(t);if(sig&&act===t)act=sig;pinta();$('nota').textContent='Voto guardado: '+hecho+'.'+(sig?' Ahora, '+nom(sig)+'.':'');
   if(sig)$('votar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 
 const gana=(a,b)=>Math.abs(a.total-b.total)>1e-9?b.total-a.total:Math.abs(a.m[0]-b.m[0])>1e-9?b.m[0]-a.m[0]:0;
-function pintaRes(){const o=E.resultados.filter(r=>r.votos).sort(gana),g=$('gana'),d=$('dos'),l=$('lista');g.textContent=d.textContent=l.textContent='';
+const mejor=r=>{const x=Math.max(...r.m.slice(0,5)),q=['su sabor','su presentación','su originalidad','su textura','su espíritu navideño'].filter((_,i)=>x-r.m[i]<1e-9);return q.length>2?'Gustó en todo':'Lo que más gustó: '+q.join(' y ')};
+function pintaRes(){const o=E.resultados.slice().sort(gana),g=$('gana'),d=$('dos'),l=$('resto');g.textContent=d.textContent=l.textContent='';
+  if(!o.some(r=>r.votos)){g.append(el('h2','','Nadie ha votado'));return}
   o.forEach((r,i)=>{r.pos=i&&!gana(o[i-1],r)?o[i-1].pos:i+1});
-  if(!o.length)g.append(el('h2','','Nadie ha votado'));
-  else{const w=o[0];g.append(el('p','',o[1]&&o[1].pos===1?'¡Empate en el primer puesto!':'¡Tenemos tapa ganadora!'),foto(w.tapa),el('h2','',nom(w.tapa)),el('div','nota',num(w.total)));
-    const q=el('dl');CATS.forEach(([c],k)=>q.append(el('dt','',c),el('dd','',num(w.m[k])+' ★')));g.append(q)}
-  o.slice(1,3).forEach(r=>{const x=el('div','puesto');x.append(foto(r.tapa),el('h3','',r.pos+'.º '+nom(r.tapa)),el('p','',num(r.total)));d.append(x)});
-  const z=o.slice(3).map(r=>[r.pos+'.º '+nom(r.tapa),num(r.total)]).concat(E.resultados.filter(r=>!r.votos).map(r=>[nom(r.tapa),'Sin votos']));
-  z.forEach(([a,b])=>{const x=el('div','res');x.append(el('span','',a),el('span','',b));l.append(x)});$('resto').hidden=!z.length}
-function pintaEspera(){const a=E.avance,g=vista==='gan';$('eb').hidden=g&&!E.mia;
-  if(g){$('et').textContent='Se descubre al final';$('ex').textContent=a.libres?'Faltan '+a.libres+' tapas por coger número.':'La ganadora saldrá sola cuando hayan votado todos.';$('eb').textContent='Ir a votar';$('eb').onclick=()=>abre('vot')}
+  const w=o[0],nomb=['','La más votada','Segundo puesto','Tercer puesto'];g.append(el('p','',o[1]&&o[1].pos===1?'¡Empate en lo más alto!':'¡Tenemos tapa ganadora!'),foto(w.tapa),el('h2','',nom(w.tapa)),el('div','nota',num(w.total)));
+  const q=el('dl');CATS.forEach(([c],k)=>q.append(el('dt','',k===5?'En un bar pagaríais':c),el('dd','',num(w.m[k])+(k===5?' €':' ★'))));g.append(q);
+  const ficha=(r,t)=>{const x=el('div','puesto');x.append(foto(r.tapa),el('h3','',nom(r.tapa)),el('p','',t));if(r.votos)x.append(el('small','',mejor(r)));return x};
+  o.slice(1,3).forEach(r=>d.append(ficha(r,nomb[r.pos]||'Finalista')));
+  o.slice(3).sort((a,b)=>a.tapa-b.tapa).forEach(r=>l.append(ficha(r,'Finalista')))}
+function pintaEspera(){const a=E.avance,g=vista==='gan';$('eb').hidden=g&&(!E.mia||!E.abierta);
+  if(g){$('et').textContent='Se descubre al final';$('ex').textContent=a.libres?'Faltan '+a.libres+' tapas por coger número.':'Han terminado '+a.listos+' de '+a.votan+' grupos.';$('eb').textContent='Ir a votar';$('eb').onclick=()=>abre('vot')}
   else if(E.cerrada){$('et').textContent='La votación ha terminado';$('ex').textContent='Ya se sabe cuál es la tapa ganadora.';$('eb').textContent='Ver la tapa ganadora';$('eb').onclick=()=>abre('gan')}
+  else if(!E.abierta){$('et').textContent='Se vota después de la cena';$('ex').textContent=E.mia?'Mientras tanto, deja lista tu tapa en Presentación.':'Mientras tanto, si traes tapa, coge tu número en Presentación.';$('eb').textContent='Ir a Presentación';$('eb').onclick=()=>abre('pres')}
   else{$('et').textContent='Para votar necesitas número';$('ex').textContent=a.libres?'Cógelo en Presentación y vuelve aquí.':'Ya están todos cogidos. Vota el móvil que tiene el número de vuestra tapa.';$('eb').textContent='Ir a Presentación';$('eb').onclick=()=>abre('pres')}}
 
 const abre=v=>{vista=v;pinta();scrollTo({top:$('menu').offsetTop-10})};
@@ -242,10 +253,11 @@ $('fsi').onclick=async function(){const t=cual,q={que:'ficha',tapa:t,nombre:$('f
   if(!j.ok){$('dmsg').textContent=j.motivo==='ocupada'?'Esta tapa ya no es de este móvil.':'No se ha podido guardar. Inténtalo otra vez.';return}
   if(img)mias[j.fichas[t-1].foto]=img;$('dfic').close();pon_(j);tarjeta(t)};
 
-function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('cerrar').textContent=E.cerrada?'Reabrir la votación':'Cerrar ya y mostrar la ganadora';$('olista').textContent=E.avance.votos.map((v,i)=>'Tapa '+(i+1)+': '+v).join(' · ')+(E.avance.votan?' (votan '+E.avance.votan+')':'');$('cog').textContent='Números cogidos: '+E.fichas.filter(f=>f.hecha).length+' de '+E.n+'.';
+function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('abrir').parentNode.hidden=$('oab').hidden=E.abierta||E.cerrada;$('cerrar').parentNode.hidden=!E.abierta&&!E.cerrada;$('oce').hidden=!E.abierta||E.cerrada;$('cerrar').textContent=E.cerrada?'Reabrir la votación':'Cerrar ya y mostrar la ganadora';$('olista').textContent=E.avance.votos.map((v,i)=>'Tapa '+(i+1)+': '+v).join(' · ')+'. Han terminado '+E.avance.listos+' de '+E.avance.votan+' grupos.';$('cog').textContent='Números cogidos: '+E.fichas.filter(f=>f.hecha).length+' de '+E.n+'.';
   if(document.activeElement!==$('cuantas'))$('cuantas').value=E.n}
 async function ajusta(q,ok){$('onota').textContent='Guardando…';let j={};try{j=await pide(Object.assign({que:'ajustes'},q))}catch(e){}
   if(j.ok){pon_(j);$('onota').textContent=ok}else $('onota').textContent='No se ha podido guardar.'}
+$('abrir').onclick=async()=>{const a=E.avance.libres;if(await seguro(a?'Quedan '+a+' tapas sin número y la ganadora no saldrá sola hasta que estén todas. ¿Abrir la votación?':'¿Abrir la votación para todos?','Abrir'))ajusta({abierta:true},'Votación abierta.')};
 $('cerrar').onclick=async()=>{if(E.cerrada)return ajusta({cerrada:false},'Votación abierta otra vez.');
   if(await seguro('Se cierra la votación y todos verán la clasificación. ¿Seguro?','Cerrar votación'))ajusta({cerrada:true},'Votación cerrada.')};
 $('gnom').onclick=()=>{const n=Math.round(+$('cuantas').value);if(!(n>=2&&n<=10)){$('onota').textContent='Pon un número de 2 a 10.';return}
@@ -253,7 +265,7 @@ $('gnom').onclick=()=>{const n=Math.round(+$('cuantas').value);if(!(n>=2&&n<=10)
 $('liberar').onclick=async()=>{if(await seguro('Se borran todos los votos, las tapas, sus fotos y los números. No se puede deshacer.','Empezar de cero'))ajusta({liberar:true,vaciar:true},'Todo a cero.')};
 $('vaciar').onclick=async()=>{if(await seguro('Se borran todos los votos y se empieza de cero. No se puede deshacer.','Borrar votos'))ajusta({vaciar:true},'Votos borrados.')};
 
-function pinta(){if(act>E.n)act=1;const v=vista==='vot'&&!E.cerrada&&!!E.mia,g=vista==='gan'&&E.cerrada;
+function pinta(){if(act>E.n)act=1;const v=vista==='vot'&&E.abierta&&!E.cerrada&&!!E.mia,g=vista==='gan'&&E.cerrada;
   $('pres').hidden=vista!=='pres';$('zona').hidden=vista==='pres';$('votar').hidden=!v;$('resultados').hidden=!g;$('espera').hidden=vista==='pres'||v||g;
   [['mpres','pres'],['mvot','vot'],['mgan','gan']].forEach(([i,x])=>{$(i).className=vista===x?'act':''});
   if(v)pintaVoto();if(g)pintaRes();if(!$('espera').hidden)pintaEspera();pintaPres();pintaNum();pintaOrg()}
