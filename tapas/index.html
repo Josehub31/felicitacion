@@ -122,7 +122,7 @@ legend{width:100%;text-align:center;font:600 18px Montserrat,sans-serif;color:va
 .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fila .b{flex:1 1 200px}
 </style>
 <section id="org" hidden><h2>Panel del organizador</h2><p>Solo lo ves tú.</p>
-<div class="fila"><button class="b" id="abrir">Abrir la votación</button></div><p id="oab">Púlsalo después de la cena, cuando vayáis a votar.</p>
+<div class="fila"><button class="b" id="abrir">¡Ya hemos cenado!</button></div><p id="oab">Púlsalo al terminar de cenar y se abre la votación para todos.</p>
 <div class="fila"><button class="b" id="cerrar"></button></div>
 <p id="oce">No hace falta: se cierra sola cuando todos los grupos pulsan «He terminado». Úsalo solo si alguien no puede votar.</p><h3>Votos recibidos</h3><div id="olista"></div>
 <h3>Fichas de las tapas</h3><p><b id="cog"></b> Puedes cambiar o vaciar cualquiera desde Presentación.</p>
@@ -216,7 +216,8 @@ function pintaRes(){const o=E.resultados.slice().sort(gana),g=$('gana'),d=$('dos
 function pintaEspera(){const a=E.avance,g=vista==='gan';$('eb').hidden=g&&(!E.mia||!E.abierta);
   if(g){$('et').textContent='Se descubre al final';$('ex').textContent=a.libres?'Faltan '+a.libres+' tapas por coger número.':'Han terminado '+a.listos+' de '+a.votan+' grupos.';$('eb').textContent='Ir a votar';$('eb').onclick=()=>abre('vot')}
   else if(E.cerrada){$('et').textContent='La votación ha terminado';$('ex').textContent='Ya se sabe cuál es la tapa ganadora.';$('eb').textContent='Ver la tapa ganadora';$('eb').onclick=()=>abre('gan')}
-  else if(!E.abierta){$('et').textContent='Se vota después de la cena';$('ex').textContent=E.mia?'Mientras tanto, deja lista tu tapa en Presentación.':'Mientras tanto, si traes tapa, coge tu número en Presentación.';$('eb').textContent='Ir a Presentación';$('eb').onclick=()=>abre('pres')}
+  else if(!E.abierta){$('et').textContent='Se vota después de la cena';$('ex').textContent=E.mia?'Mientras tanto, deja lista tu tapa en Presentación.':'Mientras tanto, si traes tapa, coge tu número en Presentación.';$('eb').textContent='Ir a Presentación';$('eb').onclick=()=>abre('pres');
+    if(E.admin){$('ex').textContent='Pulsa el botón al terminar de cenar y se abre la votación para todos.';$('eb').textContent='¡Ya hemos cenado!';$('eb').onclick=()=>$('abrir').onclick()}}
   else{$('et').textContent='Para votar necesitas número';$('ex').textContent=a.libres?'Cógelo en Presentación y vuelve aquí.':'Ya están todos cogidos. Vota el móvil que tiene el número de vuestra tapa.';$('eb').textContent='Ir a Presentación';$('eb').onclick=()=>abre('pres')}}
 
 const abre=v=>{vista=v;pinta();scrollTo({top:$('menu').offsetTop-10})};
@@ -257,7 +258,7 @@ function pintaOrg(){$('org').hidden=!E.admin;if(!E.admin)return;$('abrir').paren
   if(document.activeElement!==$('cuantas'))$('cuantas').value=E.n}
 async function ajusta(q,ok){$('onota').textContent='Guardando…';let j={};try{j=await pide(Object.assign({que:'ajustes'},q))}catch(e){}
   if(j.ok){pon_(j);$('onota').textContent=ok}else $('onota').textContent='No se ha podido guardar.'}
-$('abrir').onclick=async()=>{const a=E.avance.libres;if(await seguro(a?'Quedan '+a+' tapas sin número y la ganadora no saldrá sola hasta que estén todas. ¿Abrir la votación?':'¿Abrir la votación para todos?','Abrir'))ajusta({abierta:true},'Votación abierta.')};
+$('abrir').onclick=async()=>{const a=E.avance.libres;if(await seguro(a?'Quedan '+a+' tapas sin número y la ganadora no saldrá sola hasta que estén todas. ¿Abrir la votación?':'Se abre la votación para todos. ¿Empezamos?','¡A votar!'))ajusta({abierta:true},'Votación abierta.')};
 $('cerrar').onclick=async()=>{if(E.cerrada)return ajusta({cerrada:false},'Votación abierta otra vez.');
   if(await seguro('Se cierra la votación y todos verán la clasificación. ¿Seguro?','Cerrar votación'))ajusta({cerrada:true},'Votación cerrada.')};
 $('gnom').onclick=()=>{const n=Math.round(+$('cuantas').value);if(!(n>=2&&n<=10)){$('onota').textContent='Pon un número de 2 a 10.';return}
